@@ -22,8 +22,8 @@ MAX_OUTPUT_CHARS = 4000
 RUN_TIMEOUT_SECONDS = 30
 MATLAB_TIMEOUT_SECONDS = 120
 
-# MATLAB 可执行文件路径
-MATLAB_PATH = Path(os.environ.get("MATLAB_PATH", r"E:\bin\matlab.exe"))
+# MATLAB 可执行文件路径；未设置时从 PATH 查找 matlab
+MATLAB_PATH = os.environ.get("MATLAB_PATH", "matlab")
 
 # 搜索时跳过的目录名
 SEARCH_SKIP_DIRS = {
