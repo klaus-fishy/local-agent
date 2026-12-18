@@ -30,11 +30,10 @@ local_agent/
 
 ## 安装与配置
 
-使用已经安装了 LangChain 的 Anaconda Python：
+克隆仓库后进入项目目录，使用安装了依赖的 Python 解释器：
 
 ```powershell
-cd "C:\Users\29770\Documents\deepseek-harness\default-workspace\local_agent"
-C:\Users\29770\anaconda3\python.exe -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
@@ -49,28 +48,27 @@ DEEPSEEK_API_KEY=sk-...
 ## 运行
 
 ```powershell
-cd "C:\Users\29770\Documents\deepseek-harness\default-workspace\local_agent"
-C:\Users\29770\anaconda3\python.exe main.py
+python main.py
 ```
 
 示例问题：
 
 ```text
-帮我找 C 盘里名字包含“简历”的文件
+帮我找一个文件名包含“简历”的文件
 列出 local_agent 目录下有哪些文件
 用 Python 计算 1 到 100 的素数之和
 ```
 
 ## 在 Jupyter / PyCharm 中使用
 
-工作目录设为 `local_agent`，把解释器设为 `C:\Users\29770\anaconda3\python.exe`，然后：
+工作目录设为 `local_agent`，解释器选择安装了依赖的 Python，然后：
 
 ```python
 from agent import build_agent
 
 agent = build_agent()
 result = agent.invoke({
-    "messages": [{"role": "user", "content": "帮我找 C 盘里名字包含‘简历’的文件"}]
+    "messages": [{"role": "user", "content": "找一个文件名包含 简历 的文件"}]
 })
 print(result["messages"][-1].content)
 ```
@@ -78,8 +76,7 @@ print(result["messages"][-1].content)
 ## 工具自测（不调用模型、不消耗 token）
 
 ```powershell
-cd "C:\Users\29770\Documents\deepseek-harness\default-workspace\local_agent"
-C:\Users\29770\anaconda3\python.exe tests\test_tools.py
+python tests\test_tools.py
 ```
 
 ## 配置项
@@ -91,7 +88,7 @@ C:\Users\29770\anaconda3\python.exe tests\test_tools.py
 - `MAX_OUTPUT_CHARS`：工具输出最多返回 4000 字符
 - `RUN_TIMEOUT_SECONDS`：Python 执行超时 30 秒
 - `MATLAB_TIMEOUT_SECONDS`：MATLAB 执行超时 120 秒
-- `MATLAB_PATH`：默认 `E:\bin\matlab.exe`，可用环境变量 `MATLAB_PATH` 覆盖
+- `MATLAB_PATH`：MATLAB 可执行文件路径，可用环境变量 `MATLAB_PATH` 覆盖；未设置时从 PATH 查找 `matlab`
 
 ## 安全说明
 
