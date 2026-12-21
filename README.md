@@ -25,7 +25,7 @@ local_agent/
 │   └── matlab_tool.py # run_matlab
 ├── tests/
 │   └── test_tools.py  # 不调用模型的工具自测
-└── workspace/         # run_python 的临时工作目录
+└── workspace/         # run_python 的脚本和临时工作目录（scripts/ 下保存生成的 .py）
 ```
 
 ## 安装与配置
